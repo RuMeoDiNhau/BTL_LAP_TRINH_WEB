@@ -65,6 +65,11 @@ $renderCard = static function (string $key, array $section, array $val, array $e
     $fields = $section['fields'] ?? [];
     $hasImage = in_array('image', $fields, true);
     $imagePath = (string)($val['image'] ?? '');
+    $imageClean = ltrim($imagePath, '/');
+    // Ảnh trong uploads/ nằm trực tiếp dưới public/, còn ảnh seed nằm dưới public/assets/.
+    $imageUrl = $imageClean !== ''
+        ? (strpos($imageClean, 'uploads/') === 0 ? base_url($imageClean) : asset($imageClean))
+        : '';
     ?>
     <section class="rounded-2xl border border-gray-200 bg-white shadow-theme-xs"
              data-section="<?= e($key) ?>"
@@ -86,12 +91,12 @@ $renderCard = static function (string $key, array $section, array $val, array $e
                         <div>
                             <div class="aspect-4/3 overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
                                 <img data-preview
-                                     data-original-src="<?= e($imagePath !== '' ? asset($imagePath) : '') ?>"
-                                     <?= $imagePath !== '' ? 'src="' . e(asset($imagePath)) . '"' : '' ?>
+                                     data-original-src="<?= e($imageUrl) ?>"
+                                     <?= $imageUrl !== '' ? 'src="' . e($imageUrl) . '"' : '' ?>
                                      alt="Xem trước: <?= e($label) ?>"
-                                     class="h-full w-full object-cover <?= $imagePath === '' ? 'hidden' : '' ?>">
+                                     class="h-full w-full object-cover <?= $imageUrl === '' ? 'hidden' : '' ?>">
                                 <div data-preview-empty
-                                     class="flex h-full w-full items-center justify-center px-2 text-center text-sm text-gray-400 <?= $imagePath !== '' ? 'hidden' : '' ?>">Chưa có hình ảnh</div>
+                                     class="flex h-full w-full items-center justify-center px-2 text-center text-sm text-gray-400 <?= $imageUrl !== '' ? 'hidden' : '' ?>">Chưa có hình ảnh</div>
                             </div>
                             <p class="mt-2 text-xs text-gray-400">Hiện tại: <span data-image-path><?= e($imagePath !== '' ? $imagePath : 'không có') ?></span></p>
                         </div>

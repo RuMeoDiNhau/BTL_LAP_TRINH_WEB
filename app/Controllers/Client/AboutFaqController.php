@@ -26,9 +26,13 @@ final class AboutFaqController extends Controller
             ];
         }
 
+        $settings = $this->settings();
+        $logo = $settings['logo'];
+
         $this->view('client/about/index', [
             'sections'     => $sections,
             'latestPosts'  => $latest,
+            'brandLogo'    => $logo === '' ? null : base_url('/' . ltrim($logo, '/')),
             'pageTitle'    => $this->seoTitle($seo, 'Giới thiệu | DECOR'),
             'metaDesc'     => $this->seoDesc($seo, 'Tìm hiểu về DECOR, người bạn đồng hành trong trang trí và nội thất nhà ở.'),
             'metaKeywords' => 'DECOR, giới thiệu, nội thất, trang trí nhà',
@@ -154,10 +158,14 @@ final class AboutFaqController extends Controller
         $sections = PageContent::getByPage('faq');
         $seo = $sections['seo'] ?? [];
 
+        $settings = $this->settings();
+        $logo = $settings['logo'];
+
         $data = array_merge([
             'sections'     => $sections,
             'faqs'         => Faq::getActive(),
-            'settings'     => $this->settings(),
+            'settings'     => $settings,
+            'brandLogo'    => $logo === '' ? null : base_url('/' . ltrim($logo, '/')),
             'errors'       => [],
             'old'          => [],
             'formError'    => '',
@@ -226,17 +234,18 @@ final class AboutFaqController extends Controller
         return $html;
     }
 
-    /** Đọc phone/email/address bằng private query. */
+    /** Đọc phone/email/address/logo bằng private query. */
     private function settings(): array
     {
-        $result = ['phone' => '', 'email' => '', 'address' => ''];
+        $result = ['phone' => '', 'email' => '', 'address' => '', 'logo' => ''];
         $stmt = Database::getInstance()->getConnection()->prepare(
             'SELECT setting_key, setting_value FROM settings
-             WHERE setting_key IN (:k1, :k2, :k3)'
+             WHERE setting_key IN (:k1, :k2, :k3, :k4)'
         );
         $stmt->bindValue(':k1', 'phone', PDO::PARAM_STR);
         $stmt->bindValue(':k2', 'email', PDO::PARAM_STR);
         $stmt->bindValue(':k3', 'address', PDO::PARAM_STR);
+        $stmt->bindValue(':k4', 'logo', PDO::PARAM_STR);
         $stmt->execute();
 
         foreach ($stmt->fetchAll() as $row) {

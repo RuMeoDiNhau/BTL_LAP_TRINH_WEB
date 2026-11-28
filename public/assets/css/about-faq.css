@@ -1,200 +1,570 @@
-/* DECOR - About / FAQ / Coming soon. Chỉ dùng token + class dc-, không phụ thuộc decor.css. */
+/* ============================================================================
+   DECOR - Trang About & FAQ (Phần #2)
+   Đồng bộ hệ màu, font và khung 76rem với Home / Products / Posts / Contact.
+   Mọi quy tắc đặt trong .dc-page để không ảnh hưởng các trang khác.
+   ============================================================================ */
 
+.dc-page {
+    --dc-ink: #222820;
+    --dc-muted: #62685c;
+    --dc-accent: #34452e;
+    --dc-accent-hover: #23331e;
+    --dc-surface: #f6f5f0;
+    --dc-hero-bg: #eae9de;
+    --dc-line: #deded4;
+    --dc-danger: #a12628;
+    width: min(100% - 3rem, 76rem);
+    margin-inline: auto;
+    padding-block: 2.3rem 5rem;
+    color: var(--dc-ink);
+    font-size: .94rem;
+    line-height: 1.6;
+}
+
+.dc-page h1,
+.dc-page h2,
+.dc-page h3 {
+    margin: 0;
+    color: var(--dc-ink);
+    font-family: var(--dc-heading-font);
+    font-weight: 500;
+    line-height: 1.22;
+}
+
+.dc-page a {
+    color: var(--dc-accent);
+    text-decoration: none;
+}
+
+.dc-page a:hover {
+    color: var(--dc-accent-hover);
+}
+
+.dc-page :focus-visible {
+    outline: 2px solid var(--dc-accent);
+    outline-offset: 2px;
+}
+
+/* Thông báo flash sau khi gửi form FAQ (đồng bộ shop.css). */
+.dc-shell .site-main:has(.dc-page) > .flash {
+    width: min(100% - 3rem, 76rem);
+    margin: 1rem auto 0;
+    padding: .75rem 1rem;
+    border-radius: .38rem;
+    background: #edf4e9;
+    color: #254828;
+    font-size: .92rem;
+}
+
+.dc-shell .site-main:has(.dc-page) > .flash--error {
+    background: #fbecec;
+    color: #852326;
+}
+
+/* ---------- Banner đầu trang (căn giữa, hỗ trợ ảnh nền tùy chỉnh từ Admin) ---------- */
 .dc-page-head {
-    margin-bottom: 3.5rem;
-    padding: 5rem 0;
-    border-bottom: 1px solid rgba(0, 0, 0, .08);
-    background: var(--dc-color-surface);
+    position: relative;
+    overflow: hidden;
+    padding: clamp(2.75rem, 6.5vw, 4.75rem) clamp(1.25rem, 4vw, 3rem);
+    border-radius: .5rem;
+    background: var(--dc-hero-bg);
     text-align: center;
+}
+
+.dc-page-head__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dc-page-head--has-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, .65);
+}
+
+.dc-page-head__content {
+    position: relative;
+    z-index: 1;
 }
 
 .dc-page-head h1 {
-    margin-bottom: 0;
+    font-size: clamp(2rem, 4.6vw, 3.5rem);
+    line-height: 1.15;
+    text-wrap: balance;
 }
 
+.dc-page-head__lead {
+    max-width: 42rem;
+    margin: .9rem auto 0;
+    color: var(--dc-muted);
+    font-size: .95rem;
+    line-height: 1.6;
+}
+
+.dc-page-head--has-image h1,
+.dc-page-head--has-image .dc-page-head__lead {
+    color: var(--dc-ink);
+}
+
+/* ---------- Khối chung & tiêu đề mục ---------- */
 .dc-section {
-    padding-block: var(--dc-section-y);
+    margin-top: clamp(2.5rem, 5.5vw, 4.25rem);
 }
 
-.dc-section .container-fluid {
-    max-width: var(--dc-container-max);
+.dc-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: .75rem 1.5rem;
+    margin-bottom: 1.5rem;
 }
 
-.dc-intro p {
-    margin-bottom: 0;
+.dc-section-head h2 {
+    font-size: clamp(1.4rem, 2.8vw, 2rem);
 }
 
-/* ---------- About: story ---------- */
-.dc-surface {
-    background: var(--dc-color-surface);
+.dc-eyebrow {
+    margin: 0 0 .35rem;
+    color: var(--dc-muted);
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
 }
 
-.dc-story__row {
-    padding-block: 2rem;
+.dc-link {
+    color: var(--dc-accent);
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .2em;
 }
 
-.dc-story img {
-    display: block;
-    width: 100%;
-    height: auto;
+.dc-link:hover {
+    color: var(--dc-accent-hover);
 }
 
-/* ---------- About: testimonials ---------- */
-.dc-testimonials .dc-testimonial-swiper {
-    padding-bottom: 2.5rem;
-}
-
-.dc-quote {
-    margin-bottom: 0;
-    font-family: var(--dc-heading-font);
-    font-size: clamp(1.35rem, 3vw, 2.5rem);
-    line-height: 1.3;
+.dc-empty {
+    padding: 1.75rem;
+    border-radius: .5rem;
+    background: var(--dc-surface);
+    color: var(--dc-muted);
     text-align: center;
 }
 
-.dc-quote__author {
-    margin-top: .75rem;
-    color: var(--dc-color-heading);
+.dc-empty p {
+    margin: 0;
+}
+
+/* Nút chính đồng bộ .shop-btn / .posts-btn */
+.dc-page .dc-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.85rem;
+    padding: .6rem 1.25rem;
+    border: 1px solid var(--dc-accent);
+    border-radius: .38rem;
+    background: var(--dc-accent);
+    color: #fff;
     font-family: var(--dc-body-font);
-    font-size: .875rem;
+    font-size: .94rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-transform: none;
+    transition: background-color .2s ease, border-color .2s ease;
+}
+
+.dc-page .dc-btn-primary:hover,
+.dc-page .dc-btn-primary:focus-visible {
+    border-color: var(--dc-accent-hover);
+    background: var(--dc-accent-hover);
+    color: #fff;
+}
+
+/* ---------- About: 3 thẻ giới thiệu ---------- */
+.dc-intro-card {
+    padding: 1.5rem;
+    border: 1px solid var(--dc-line);
+    border-radius: .55rem;
+    background: #fff;
+}
+
+.dc-intro-card__num {
+    display: inline-block;
+    margin-bottom: .65rem;
+    color: var(--dc-accent);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+}
+
+.dc-intro-card p {
+    margin: 0;
+    color: var(--dc-muted);
+}
+
+/* ---------- About: câu chuyện (đồng bộ .home-about) ---------- */
+.dc-story {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.dc-story-card {
+    overflow: hidden;
+    border: 1px solid var(--dc-line);
+    border-radius: .55rem;
+    background: var(--dc-surface);
+}
+
+.dc-story-card__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 17rem;
+    max-height: 26rem;
+    object-fit: cover;
+}
+
+.dc-story-card__body {
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+}
+
+.dc-story-card__body h2 {
+    margin-bottom: .9rem;
+    font-size: clamp(1.4rem, 2.8vw, 2rem);
+}
+
+.dc-story-card__body p {
+    margin: 0;
+    color: var(--dc-muted);
+}
+
+/* ---------- About: nhận xét khách hàng ---------- */
+.dc-testimonials .dc-testimonial-swiper {
+    padding-bottom: .5rem;
+}
+
+.dc-quote {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--dc-line);
+    border-radius: .55rem;
+    background: var(--dc-surface);
+    text-align: left;
+}
+
+.dc-quote p {
+    margin: 0;
+    color: var(--dc-ink);
+    font-family: var(--dc-heading-font);
+    font-size: 1.08rem;
+    line-height: 1.55;
+}
+
+.dc-quote__author {
+    color: var(--dc-accent);
+    font-family: var(--dc-body-font);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .06em;
     text-transform: uppercase;
 }
 
 .dc-testimonial-pagination {
     position: static !important;
-    margin-top: 1rem;
+    margin-top: 1.15rem;
     text-align: center;
 }
 
 .dc-testimonial-pagination .swiper-pagination-bullet-active {
-    background: var(--dc-color-accent);
+    background: var(--dc-accent);
 }
 
-/* ---------- About: features ---------- */
+/* ---------- About: tiện ích dịch vụ ---------- */
 .dc-feature {
-    padding-block: 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--dc-line);
+    border-radius: .55rem;
+    background: #fff;
+}
+
+.dc-feature__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.85rem;
+    height: 2.85rem;
+    margin-bottom: 1rem;
+    border-radius: .45rem;
+    background: var(--dc-surface);
+    color: var(--dc-accent);
 }
 
 .dc-feature__icon {
-    color: var(--dc-color-heading);
-    font-size: 2.5rem;
+    width: 22px;
+    height: 22px;
 }
 
-.dc-feature h2 {
-    margin-block: .5rem;
-    font-size: 1.25rem;
+.dc-feature h3 {
+    margin-bottom: .45rem;
+    font-size: 1.15rem;
 }
 
-/* ---------- About: blog strip ---------- */
-.dc-post img {
+.dc-feature p {
+    margin: 0;
+    color: var(--dc-muted);
+    font-size: .9rem;
+}
+
+/* ---------- About: tin tức mới nhất (đồng bộ /posts) ---------- */
+.dc-post {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--dc-line);
+    border-radius: .55rem;
+    background: #fff;
+}
+
+.dc-post__media {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--dc-surface);
+}
+
+.dc-post__media img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s ease;
+}
+
+.dc-post__media:hover img {
+    transform: scale(1.03);
+}
+
+.dc-post__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: .5rem;
+    padding: 1.15rem;
 }
 
 .dc-post__meta {
-    color: var(--dc-color-text);
-    font-size: .8rem;
+    margin: 0;
+    color: var(--dc-muted);
+    font-size: .76rem;
+    font-weight: 600;
+    letter-spacing: .04em;
     text-transform: uppercase;
 }
 
 .dc-post__title {
-    font-size: 1.25rem;
+    font-size: 1.18rem;
+    line-height: 1.3;
 }
 
-/* ---------- FAQ ---------- */
+.dc-post__title a {
+    color: var(--dc-ink);
+}
+
+.dc-post__title a:hover {
+    color: var(--dc-accent);
+}
+
+.dc-post__excerpt {
+    margin: 0;
+    color: var(--dc-muted);
+    font-size: .88rem;
+}
+
+.dc-post__more {
+    margin-top: auto;
+    padding-top: .35rem;
+    color: var(--dc-accent);
+    font-size: .86rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+/* ---------- FAQ: danh sách accordion & hộp gửi câu hỏi ---------- */
 .dc-faq__title {
-    color: var(--dc-color-heading);
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
 }
 
-.dc-faq__intro {
-    color: var(--dc-color-text);
+.dc-accordion {
+    --bs-accordion-bg: #fff;
+    --bs-accordion-color: var(--dc-ink);
+    --bs-accordion-border-color: var(--dc-line);
+    --bs-accordion-border-radius: 0;
+    --bs-accordion-inner-border-radius: 0;
+    --bs-accordion-btn-bg: #fff;
+    --bs-accordion-btn-color: var(--dc-ink);
+    --bs-accordion-active-bg: var(--dc-surface);
+    --bs-accordion-active-color: var(--dc-accent);
+    --bs-accordion-btn-focus-box-shadow: none;
+    --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23222820'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2334452e'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
 }
 
 .dc-accordion .accordion-item {
-    border: 0;
-    background: transparent;
+    margin-bottom: .75rem;
+    overflow: hidden;
+    border: 1px solid var(--dc-line);
+    border-radius: .55rem;
+}
+
+.dc-accordion .accordion-item:not(:first-of-type) {
+    border-top: 1px solid var(--dc-line);
+}
+
+.dc-accordion .accordion-item:last-child {
+    margin-bottom: 0;
 }
 
 .dc-accordion .accordion-button {
-    padding: 1rem 0;
-    border: 0;
-    background: transparent;
+    padding: 1rem 1.25rem;
     box-shadow: none;
-    color: var(--dc-color-heading);
-    font-family: var(--dc-heading-font);
-    font-size: 1.25rem;
-    font-weight: 400;
+    font-family: var(--dc-body-font);
+    font-size: .96rem;
+    font-weight: 600;
+    line-height: 1.45;
 }
 
 .dc-accordion .accordion-button:not(.collapsed) {
-    background: transparent;
-    box-shadow: none;
-    color: var(--dc-color-accent);
-}
-
-.dc-accordion .accordion-button:focus {
-    border-color: var(--dc-focus-border);
     box-shadow: none;
 }
 
 .dc-accordion .accordion-body {
-    padding: .5rem 0 1rem;
-    color: var(--dc-color-text);
+    padding: 1rem 1.25rem 1.2rem;
+    border-top: 1px solid var(--dc-line);
+    color: var(--dc-muted);
+    font-size: .92rem;
 }
 
-/* Form giữ nguyên CSRF/honeypot/validate, chỉ đổi class trình bày. */
+/* Hộp biểu mẫu bên phải (đồng bộ trang Liên hệ) */
+.dc-panel {
+    padding: clamp(1.25rem, 3vw, 1.85rem);
+    border: 1px solid var(--dc-line);
+    border-radius: .55rem;
+    background: #fff;
+}
+
+.dc-panel__title {
+    margin-bottom: .45rem;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+.dc-panel__intro {
+    margin: 0 0 1rem;
+    color: var(--dc-muted);
+    font-size: .9rem;
+}
+
+.dc-faq-contact {
+    margin-bottom: 1.25rem;
+    padding: .9rem 1rem;
+    border-radius: .45rem;
+    background: var(--dc-surface);
+    font-size: .86rem;
+}
+
+.dc-faq-contact p {
+    margin: 0 0 .35rem;
+    color: var(--dc-ink);
+}
+
+.dc-faq-contact p:last-child {
+    margin-bottom: 0;
+}
+
+.dc-faq-contact span {
+    color: var(--dc-muted);
+    font-weight: 600;
+}
+
+.dc-faq-contact a {
+    color: var(--dc-ink);
+    text-decoration: underline;
+    text-decoration-color: #aeb2a7;
+    text-underline-offset: .18em;
+}
+
+.dc-alert {
+    margin-bottom: 1rem;
+    padding: .75rem .9rem;
+    border: 1px solid #e6b9bc;
+    border-radius: .38rem;
+    background: #fff3f3;
+    color: #7e2025;
+    font-size: .88rem;
+}
+
+.dc-req {
+    color: var(--dc-danger);
+}
+
 .dc-faq-form .form-label {
-    color: var(--dc-color-heading);
-    font-size: .95rem;
+    margin-bottom: .35rem;
+    color: var(--dc-ink);
+    font-size: .84rem;
+    font-weight: 600;
 }
 
 .dc-faq-form .form-control {
-    padding: .75rem 1rem;
-    border: 1px solid var(--dc-focus-border);
-    border-radius: .25rem;
+    min-height: 2.8rem;
+    padding: .55rem .8rem;
+    border: 1px solid #cfd1c8;
+    border-radius: .38rem;
+    color: var(--dc-ink);
+    font-size: .92rem;
 }
 
 .dc-faq-form .form-control:focus {
-    border-color: var(--dc-focus-border);
-    box-shadow: 0 0 0 .25rem var(--dc-focus-ring);
+    border-color: var(--dc-accent);
+    box-shadow: 0 0 0 .2rem rgba(52, 69, 46, .16);
 }
 
 .dc-faq-form .is-invalid {
-    border-color: #b02a37;
+    border-color: var(--dc-danger);
 }
 
 .dc-faq-form .field-error {
     display: block;
-    min-height: 1.1rem;
+    min-height: 1rem;
     margin-top: .25rem;
-    color: #b02a37;
-    font-size: .875rem;
+    color: var(--dc-danger);
+    font-size: .8rem;
 }
 
-/* ---------- Coming soon ---------- */
-.dc-coming {
-    padding-block: 5rem 7rem;
-    text-align: center;
-}
+@media (max-width: 585px) {
+    .dc-page {
+        width: calc(100% - 1.75rem);
+        padding-block: 1.35rem 3.2rem;
+    }
 
-@media (max-width: 991.98px) {
     .dc-page-head {
-        padding: 3rem 0;
+        padding: 2.25rem 1.25rem;
     }
 
-    .dc-section {
-        padding-block: 3.5rem;
-    }
-}
-
-@media (max-width: 575.98px) {
-    .dc-page-head {
-        padding: 2.5rem 0;
-    }
-
-    .dc-quote {
-        font-size: 1.35rem;
+    .dc-story-card__media img {
+        min-height: 0;
+        aspect-ratio: 1.5;
     }
 }
 
@@ -612,16 +982,6 @@
     overflow: hidden;
 }
 
-.dc-shell .dc-post__more {
-    display: inline-block;
-    margin-top: .5rem;
-    color: #000;
-    font-family: 'Montserrat', system-ui, 'Segoe UI', Arial, sans-serif;
-    font-size: 13px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
 .dc-shell .dc-shell-nav a {
     font-size: 12px;
     letter-spacing: .01em;
@@ -638,12 +998,6 @@
 .dc-shell .dc-shell-account a,
 .dc-shell .dc-shell-account button {
     font-size: 12px;
-}
-
-.dc-shell .dc-story img,
-.dc-shell .dc-post img {
-    max-width: 100%;
-    height: auto;
 }
 
 @media (min-width: 992px) {
@@ -752,10 +1106,6 @@
 
     .dc-shell .dc-shell-footer__logo {
         font-size: 44px;
-    }
-
-    .dc-shell .dc-quote {
-        font-size: 1.35rem;
     }
 
     /* Form name/email về 1 cột dưới 768px. */

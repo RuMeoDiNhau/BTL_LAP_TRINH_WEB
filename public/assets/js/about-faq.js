@@ -12,7 +12,7 @@
             pagination: { el: '.dc-testimonial-pagination', clickable: true },
             breakpoints: {
                 768: { slidesPerView: 2 },
-                992: { slidesPerView: 4 }
+                992: { slidesPerView: 3 }
             }
         });
     }
