@@ -96,9 +96,9 @@ $buildPageUrl = static function (int $targetPage) use ($keyword, $status): strin
         <option value="draft"<?= $status === 'draft' ? ' selected' : '' ?>>Bản nháp (draft)</option>
       </select>
 
-      <button type="submit" class="ta-btn ta-btn--outline ta-btn--sm" style="height:40px;padding:0 14px;">Lọc</button>
+      <button type="submit" class="ta-btn ta-btn--primary ta-btn--filter">Lọc</button>
       <?php if ($keyword !== '' || $status !== ''): ?>
-        <a href="<?= e(base_url('/admin/posts')) ?>" class="ta-btn ta-btn--outline ta-btn--sm" style="height:40px;padding:0 14px;">Xóa lọc</a>
+        <a href="<?= e(base_url('/admin/posts')) ?>" class="ta-btn ta-btn--outline ta-btn--filter">Xóa lọc</a>
       <?php endif; ?>
     </div>
     <span class="ta-result-count"><?= (int) $totalFiltered ?> kết quả</span>

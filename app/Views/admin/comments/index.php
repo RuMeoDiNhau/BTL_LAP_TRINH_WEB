@@ -69,8 +69,8 @@ $buildPageUrl = static function (int $targetPage) use ($keyword, $status, $postI
 
 <section class="ta-card ta-moderation-bar" aria-label="Cấu hình kiểm duyệt bình luận">
   <div>
-    <div style="font-weight:700;color:#101828;">Chế độ kiểm duyệt bình luận (<code>settings.comment_moderation</code>)</div>
-    <div style="font-size:12.5px;color:#667085;">
+    <div class="ta-moderation-title">Chế độ kiểm duyệt bình luận (<code>settings.comment_moderation</code>)</div>
+    <div class="ta-moderation-desc">
       <?php if ($moderationOn): ?>
         Đang BẬT (1): Bình luận mới lưu trạng thái <strong>pending</strong>, chỉ hiển thị sau khi Admin duyệt.
       <?php else: ?>
@@ -78,7 +78,7 @@ $buildPageUrl = static function (int $targetPage) use ($keyword, $status, $postI
       <?php endif; ?>
     </div>
   </div>
-  <form id="moderationForm" action="<?= e(base_url('/admin/comments/moderation')) ?>" method="post" style="margin:0;">
+  <form id="moderationForm" action="<?= e(base_url('/admin/comments/moderation')) ?>" method="post">
     <?= csrf_field() ?>
     <input type="hidden" name="enabled" value="<?= $moderationOn ? '0' : '1' ?>">
     <button type="submit" class="ta-btn <?= $moderationOn ? 'ta-btn--outline' : 'ta-btn--primary' ?> ta-btn--sm">
@@ -114,9 +114,9 @@ $buildPageUrl = static function (int $targetPage) use ($keyword, $status, $postI
         <?php endforeach; ?>
       </select>
 
-      <button type="submit" class="ta-btn ta-btn--outline ta-btn--sm" style="height:40px;padding:0 14px;">Lọc</button>
+      <button type="submit" class="ta-btn ta-btn--primary ta-btn--filter">Lọc</button>
       <?php if ($keyword !== '' || $status !== '' || $postId > 0): ?>
-        <a href="<?= e(base_url('/admin/comments')) ?>" class="ta-btn ta-btn--outline ta-btn--sm" style="height:40px;padding:0 14px;">Xóa lọc</a>
+        <a href="<?= e(base_url('/admin/comments')) ?>" class="ta-btn ta-btn--outline ta-btn--filter">Xóa lọc</a>
       <?php endif; ?>
     </div>
     <span class="ta-result-count"><?= (int) $totalFiltered ?> kết quả</span>

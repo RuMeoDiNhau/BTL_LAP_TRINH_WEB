@@ -1329,3 +1329,450 @@ textarea:focus-visible,
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   ADDED: MODULE #4 ADMIN COMPONENTS (POSTS, POST FORM, COMMENTS)
+   Đồng bộ Decor Executive (Obsidian #1C1917 + Brass #A16207 + Warm Stone)
+   ========================================================================== */
+.ta-btn--full {
+  width: 100%;
+}
+
+.ta-btn--filter {
+  height: 40px;
+  padding: 0 16px;
+}
+
+.ta-btn--success {
+  border-color: #a6f4c5;
+  background-color: var(--ta-success-50);
+  color: var(--ta-success-600);
+}
+
+.ta-btn--success:hover {
+  border-color: #6ce9a6;
+  background-color: #d1fadf;
+  color: #05603a;
+}
+
+.ta-cell-right {
+  text-align: right;
+}
+
+.ta-row-actions {
+  gap: 8px;
+}
+
+/* Badges cho bài viết & bình luận */
+.ta-badge--published,
+.ta-badge--approved {
+  background-color: var(--ta-success-50);
+  color: var(--ta-success-600);
+}
+
+.ta-badge--draft,
+.ta-badge--pending {
+  background-color: var(--ta-warning-50);
+  color: var(--ta-warning-600);
+}
+
+.ta-badge--hidden {
+  background-color: var(--ta-gray-100);
+  color: var(--ta-gray-600);
+}
+
+.ta-badge--published::before,
+.ta-badge--approved::before,
+.ta-badge--draft::before,
+.ta-badge--pending::before,
+.ta-badge--hidden::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+/* Post title & slug trong bảng /admin/posts */
+.ta-post-title {
+  font-weight: 600;
+  color: var(--ta-gray-900);
+  line-height: 1.35;
+}
+
+.ta-post-slug {
+  font-size: 12px;
+  color: var(--ta-gray-500);
+  margin-top: 2px;
+}
+
+/* Toolbar tìm kiếm & bộ lọc */
+.ta-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--ta-gray-200);
+  background-color: #ffffff;
+}
+
+.ta-toolbar-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 1 1 520px;
+}
+
+.ta-search-box {
+  position: relative;
+  flex: 1 1 260px;
+  min-width: 220px;
+  max-width: 380px;
+}
+
+.ta-search-box svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ta-gray-400);
+  pointer-events: none;
+}
+
+.ta-search-box .ta-input {
+  padding-left: 36px;
+}
+
+.ta-input,
+.ta-select,
+.ta-textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--ta-gray-300);
+  border-radius: var(--ta-radius-sm);
+  background-color: #ffffff;
+  color: var(--ta-gray-900);
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.45;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ta-toolbar .ta-select {
+  width: auto;
+  min-width: 185px;
+  max-width: 260px;
+}
+
+.ta-input::placeholder,
+.ta-textarea::placeholder {
+  color: var(--ta-gray-400);
+}
+
+.ta-input:focus,
+.ta-select:focus,
+.ta-textarea:focus {
+  outline: none;
+  border-color: var(--ta-brand-500);
+  box-shadow: 0 0 0 3px rgba(28, 25, 23, 0.08);
+}
+
+.ta-input.is-invalid,
+.ta-select.is-invalid,
+.ta-textarea.is-invalid,
+.ta-editor-surface.is-invalid {
+  border-color: var(--ta-danger-600);
+  background-color: #fffbfa;
+}
+
+.ta-textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.ta-result-count {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ta-gray-500);
+  background-color: var(--ta-gray-50);
+  border: 1px solid var(--ta-gray-200);
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Pagination */
+.ta-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ta-page-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--ta-radius-sm);
+  border: 1px solid var(--ta-gray-200);
+  background-color: #ffffff;
+  color: var(--ta-gray-700);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.ta-page-btn:hover {
+  border-color: var(--ta-brand-500);
+  color: var(--ta-brand-500);
+}
+
+.ta-page-btn.is-active {
+  border-color: var(--ta-brand-500);
+  background-color: var(--ta-brand-500);
+  color: #ffffff;
+}
+
+/* Thanh chế độ kiểm duyệt bình luận */
+.ta-moderation-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 22px;
+  margin-bottom: 20px;
+  border-left: 3px solid var(--ta-accent);
+}
+
+.ta-moderation-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ta-gray-900);
+  margin-bottom: 3px;
+}
+
+.ta-moderation-desc {
+  font-size: 12.5px;
+  color: var(--ta-gray-500);
+}
+
+/* Form thêm / sửa bài viết (2 cột) */
+.ta-error-summary {
+  display: none;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  border-radius: var(--ta-radius-md);
+  border: 1px solid #fecdca;
+  background-color: var(--ta-danger-50);
+  color: var(--ta-danger-600);
+  font-size: 13.5px;
+}
+
+.ta-error-summary.is-visible {
+  display: block;
+}
+
+.ta-error-summary ul {
+  margin: 6px 0 0 18px;
+}
+
+.ta-form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 20px;
+  align-items: start;
+}
+
+.ta-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.ta-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.ta-field:last-child {
+  margin-bottom: 0;
+}
+
+.ta-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ta-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ta-gray-700);
+}
+
+.ta-char-counter {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ta-gray-400);
+  font-variant-numeric: tabular-nums;
+}
+
+.ta-field-error {
+  display: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ta-danger-600) !important;
+}
+
+.ta-field-error.is-visible {
+  display: block;
+}
+
+.ta-publish-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* WYSIWYG Editor */
+.ta-editor-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--ta-gray-300);
+  border-bottom: none;
+  border-radius: var(--ta-radius-sm) var(--ta-radius-sm) 0 0;
+  background-color: var(--ta-gray-50);
+}
+
+.ta-editor-btn {
+  min-width: 32px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--ta-gray-200);
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: var(--ta-gray-700);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.ta-editor-btn:hover {
+  border-color: var(--ta-brand-500);
+  color: var(--ta-brand-500);
+  background-color: var(--ta-brand-50);
+}
+
+.ta-editor-surface {
+  min-height: 280px;
+  padding: 14px 16px;
+  border: 1px solid var(--ta-gray-300);
+  border-radius: 0 0 var(--ta-radius-sm) var(--ta-radius-sm);
+  background-color: #ffffff;
+  color: var(--ta-gray-900);
+  font-size: 14.5px;
+  line-height: 1.7;
+  overflow-y: auto;
+}
+
+.ta-editor-surface:focus {
+  outline: none;
+  border-color: var(--ta-brand-500);
+  box-shadow: 0 0 0 3px rgba(28, 25, 23, 0.08);
+}
+
+.ta-editor-surface h2,
+.ta-editor-surface h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  margin: 12px 0 6px;
+  color: var(--ta-gray-900);
+}
+
+.ta-editor-surface blockquote {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--ta-accent);
+  background-color: var(--ta-gray-25);
+  color: var(--ta-gray-700);
+  font-style: italic;
+}
+
+/* Dropzone upload ảnh đại diện */
+.ta-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 16px;
+  border: 1.5px dashed var(--ta-gray-300);
+  border-radius: var(--ta-radius-md);
+  background-color: var(--ta-gray-25);
+  text-align: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ta-dropzone:hover,
+.ta-dropzone.is-dragover {
+  border-color: var(--ta-accent);
+  background-color: var(--ta-accent-soft);
+}
+
+.ta-dropzone-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--ta-accent-soft);
+  border: 1px solid #fde68a;
+  color: var(--ta-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ta-dropzone-text {
+  font-size: 13px;
+  color: var(--ta-gray-600);
+}
+
+.ta-dropzone-hint {
+  font-size: 12px;
+  color: var(--ta-gray-500);
+  line-height: 1.45;
+}
+
+.ta-preview-img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: var(--ta-radius-sm);
+  border: 1px solid var(--ta-gray-200);
+}
+
+@media (max-width: 1024px) {
+  .ta-form-layout {
+    grid-template-columns: 1fr;
+  }
+}

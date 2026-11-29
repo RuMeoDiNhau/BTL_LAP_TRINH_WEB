@@ -166,10 +166,13 @@ $previewSrc = $hasExistingThumb ? base_url('/' . $thumbPath) : asset('images/pos
             </select>
           </div>
 
-          <button type="submit" class="ta-btn ta-btn--primary" style="width:100%;">
-            <?= $isEdit ? 'Cập nhật bài viết' : 'Lưu bài viết mới' ?>
-          </button>
-          <a href="<?= e(base_url('/admin/posts')) ?>" class="ta-btn ta-btn--outline" style="width:100%;">Hủy bỏ</a>
+          <!-- CHANGED: Dùng .ta-publish-actions tạo khoảng cách thoáng giữa 2 nút -->
+          <div class="ta-publish-actions">
+            <button type="submit" class="ta-btn ta-btn--primary ta-btn--full">
+              <?= $isEdit ? 'Cập nhật bài viết' : 'Lưu bài viết mới' ?>
+            </button>
+            <a href="<?= e(base_url('/admin/posts')) ?>" class="ta-btn ta-btn--outline ta-btn--full">Hủy bỏ</a>
+          </div>
         </div>
       </section>
 
@@ -180,15 +183,17 @@ $previewSrc = $hasExistingThumb ? base_url('/' . $thumbPath) : asset('images/pos
         <div class="ta-card-body">
           <div id="thumbnailDropzone" class="ta-dropzone">
             <img id="thumbnailPreview" class="ta-preview-img" src="<?= e($previewSrc) ?>" alt="Xem trước ảnh đại diện"<?= $hasExistingThumb ? '' : ' hidden' ?>>
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4640de" stroke-width="1.75" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="17 8 12 3 7 8"/>
-              <line x1="12" y1="3" x2="12" y2="15"/>
-            </svg>
-            <p style="font-size:13px;color:#475569;">Kéo thả ảnh vào đây hoặc dùng nút bên dưới</p>
+            <span class="ta-dropzone-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </span>
+            <p class="ta-dropzone-text">Kéo thả ảnh vào đây hoặc dùng nút bên dưới</p>
             <input type="file" id="postThumbnail" name="thumbnail" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="postThumbnailError" hidden>
             <button type="button" id="chooseThumbnailBtn" class="ta-btn ta-btn--outline ta-btn--sm">Chọn ảnh từ máy</button>
-            <span id="thumbnailFileName" style="font-size:12px;color:#667085;">Hỗ trợ JPG, PNG, WEBP (&le; 2MB). Upload lên <code>uploads/posts/</code>.</span>
+            <span id="thumbnailFileName" class="ta-dropzone-hint">Hỗ trợ JPG, PNG, WEBP (&le; 2MB). Upload lên <code>uploads/posts/</code>.</span>
           </div>
           <p id="postThumbnailError" class="ta-field-error<?= isset($errors['thumbnail']) ? ' is-visible' : '' ?>"><?= e($errors['thumbnail'] ?? '') ?></p>
         </div>
