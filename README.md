@@ -14,7 +14,7 @@ Website Thương mại Điện tử / Doanh nghiệp Đồ trang trí & Nội th
 ### Đã hoàn thành
 
 - `database/schema.sql` — tạo CSDL `decor_db` và **14 bảng** quan hệ đầy đủ khóa ngoại.
-- `database/seed.sql` — dữ liệu mẫu: 2 tài khoản, 3 danh mục, 4 cấu hình.
+- `database/seed.sql` — tạo dữ liệu mẫu cho tài khoản, danh mục, sản phẩm, bài viết, nội dung trang và cấu hình.
 - `config/database.example.php` — mẫu cấu hình PDO; mỗi máy tạo `config/database.php` riêng, không commit.
 - Bộ nền MVC chung gồm `core/`, `public/index.php`, các route theo module trong `routes/` và rewrite Apache.
 - Tài khoản cá nhân: đăng ký/đăng nhập bằng phiên PHP; sửa họ tên, email, điện thoại; đổi mật khẩu; upload/thay/xóa avatar lưu trên server.
@@ -72,9 +72,7 @@ E:\xampp\mysql\bin\mysql.exe -u root -p -e "SELECT VERSION();"
 Import hai file nền theo thứ tự dưới đây. Schema tự tạo database.
 
 1. `database/schema.sql` — tạo CSDL `decor_db` (charset `utf8mb4`, collation `utf8mb4_unicode_ci`) và 14 bảng.
-2. `database/seed.sql` — thêm dữ liệu mẫu.
-
-Để thêm chín sản phẩm mẫu cho Phần riêng #3, chọn database `decor_db` rồi import `database/seed_task3.sql`.
+2. `database/seed.sql` — thêm dữ liệu mẫu, gồm chín sản phẩm của Phần riêng #3.
 
 **Bằng phpMyAdmin:** mở [http://localhost/phpmyadmin](http://localhost/phpmyadmin) → **Import** → chọn từng file theo thứ tự.
 
@@ -309,7 +307,7 @@ Kiểm tra bao gồm: đăng ký/đăng nhập; lưu và từ chối dữ liệu
 
 ## Phần riêng #3 · Sản phẩm, giỏ hàng và đơn hàng
 
-Giỏ hàng lưu các mặt hàng trong bảng `cart_items` của `database/schema.sql`. Admin có thể đánh dấu giỏ **Đã xem**. Dấu xem được lưu theo tài khoản trong `settings` với khóa `cart_review:<user_id>` và áp dụng cho các mặt hàng, số lượng và giá tại thời điểm xem. Khách có thể mua hàng bình thường ở cả hai trạng thái. [Dữ liệu sản phẩm mẫu](database/seed_task3.sql) dùng ba danh mục từ `database/seed.sql`.
+Giỏ hàng lưu các mặt hàng trong bảng `cart_items` của `database/schema.sql`. Admin có thể đánh dấu giỏ **Đã xem**. Dấu xem được lưu theo tài khoản trong `settings` với khóa `cart_review:<user_id>` và áp dụng cho các mặt hàng, số lượng và giá tại thời điểm xem. Khách có thể mua hàng bình thường ở cả hai trạng thái. [Dữ liệu sản phẩm mẫu](database/seed.sql) gồm chín sản phẩm thuộc ba danh mục.
 
 | Đường dẫn | Cách thử |
 | :--- | :--- |
@@ -331,5 +329,5 @@ app/Views/client/{products,cart,orders}/ # Các màn hình mua sắm
 app/Views/admin/{products,carts,orders}/ # Các màn hình quản trị
 public/assets/{css,js}/pages/shop.*      # Giao diện và tương tác
 public/uploads/products/                # Ảnh do admin tải lên
-database/seed_task3.sql                  # Sản phẩm mẫu
+database/seed.sql                        # Dữ liệu mẫu, gồm sản phẩm Task 3
 ```
