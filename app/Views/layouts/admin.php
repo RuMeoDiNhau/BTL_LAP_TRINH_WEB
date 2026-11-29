@@ -151,7 +151,14 @@ $pageScripts = array_values(array_unique(array_merge(
           </li>
           <li>
             <a href="<?= e(base_url('/admin/carts')) ?>" class="ta-nav-link<?= $activeMenu === 'carts' ? ' is-active' : '' ?>">
-              <span class="ta-nav-link-left"><span>Giỏ hàng</span></span>
+              <span class="ta-nav-link-left">
+                <svg class="ta-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2 3h3l2.7 11.5a2 2 0 0 0 1.95 1.5h8.9a2 2 0 0 0 1.95-1.6L22 7H6"/>
+                  <circle cx="10" cy="21" r="1.5"/>
+                  <circle cx="19" cy="21" r="1.5"/>
+                </svg>
+                <span>Giỏ hàng</span>
+              </span>
             </a>
           </li>
           <li>
