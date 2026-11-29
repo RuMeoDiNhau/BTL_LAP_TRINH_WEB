@@ -164,11 +164,9 @@ class AccountController extends Controller
     private function accountView(string $view, array $data, int $status): void
     {
         http_response_code($status);
-        $this->view($view, $data + [
-            'headExtra' => '<meta name="robots" content="noindex, nofollow">'
-                . '<link rel="stylesheet" href="' . e(asset('css/pages/account.css')) . '">',
-            'pageScripts' => ['js/pages/account.js'],
-        ]);
+        $layout = ShopView::storefront('account', ['pages/account.css'], ['js/pages/account.js']);
+        $layout['headExtra'] .= '<meta name="robots" content="noindex, nofollow">';
+        $this->view($view, $data + $layout);
     }
 
     private function redirectAfterSave(string $path): void

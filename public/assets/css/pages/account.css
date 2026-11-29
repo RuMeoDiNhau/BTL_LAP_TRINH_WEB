@@ -12,7 +12,7 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: .5; }
 :focus-visible { outline: 3px solid #77885a; outline-offset: 4px; }
-[hidden] { display: none !important; }
+.site-main [hidden] { display: none !important; }
 h1, h2, p { margin: 0; }
 h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 400; line-height: 1.25; letter-spacing: -.035em; }
 h2 { font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
@@ -25,7 +25,9 @@ h2 { font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
 .site-nav form { margin: 0; }
 .site-nav button { border: 0; background: transparent; color: var(--muted); padding: 0; }
 .site-main { max-width: 1240px; margin: 0 auto; padding: 44px 28px 72px; min-height: calc(100vh - 184px); }
+.dc-shell .site-main { color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; }
 .page-heading { margin-bottom: 32px; }
+.page-heading h1 { font-family: inherit; font-weight: 600; letter-spacing: normal; }
 .eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .16em; color: var(--accent); margin-bottom: 12px; }
 .page-heading > p:last-child { margin-top: 12px; color: var(--muted); }
 .account-grid { display: grid; grid-template-columns: 252px minmax(0, 1fr); gap: 32px; align-items: start; }
@@ -44,6 +46,7 @@ h2 { font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
 .account-content { display: grid; gap: 24px; min-width: 0; }
 .card { padding: 28px 32px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
 .card-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 26px; }
+.card-heading h2 { font-family: inherit; }
 .card-heading p { margin-top: 5px; }
 .muted { color: var(--muted); font-size: .875rem; }
 .required-note { color: var(--muted); font-size: .75rem; white-space: nowrap; }

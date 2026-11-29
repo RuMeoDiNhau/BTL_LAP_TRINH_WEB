@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 final class ShopView
 {
-    public static function storefront(string $activeMenu = 'products'): array
-    {
+    public static function storefront(
+        string $activeMenu = 'products',
+        array $pageStyles = ['pages/shop.css'],
+        array $pageScripts = ['js/pages/shop.js']
+    ): array {
         $head = '';
-        foreach (['fonts.css', 'site.css', 'about-faq.css', 'pages/shop.css'] as $stylesheet) {
+        foreach (['fonts.css', 'site.css', 'about-faq.css', ...$pageStyles] as $stylesheet) {
             $head .= '<link rel="stylesheet" href="' . e(asset('css/' . $stylesheet)) . '">' . "\n";
         }
 
@@ -15,7 +18,7 @@ final class ShopView
             'useShell' => true,
             'activeMenu' => $activeMenu,
             'headExtra' => $head,
-            'pageScripts' => ['js/about-faq.js', 'js/pages/shop.js'],
+            'pageScripts' => ['js/about-faq.js', ...$pageScripts],
         ];
     }
 

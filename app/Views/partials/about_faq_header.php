@@ -7,7 +7,7 @@ $dcHeaderNav = [
     ['FAQ', '/faq', 'faq'],
     ['Liên hệ', '/contact', 'contact'],
 ];
-$dcShopSearch = in_array($activeMenu, ['home', 'products', 'cart', 'orders'], true);
+$dcShopSearch = in_array($activeMenu, ['home', 'products', 'cart', 'orders', 'account'], true);
 $dcUser = current_user();
 $dcUserName = $dcUser['full_name'] ?? '';
 $dcAvatar = avatar_url($dcUser['avatar'] ?? null);
