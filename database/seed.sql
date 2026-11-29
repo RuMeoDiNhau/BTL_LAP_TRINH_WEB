@@ -118,7 +118,7 @@ INSERT IGNORE INTO `page_contents`
     (`page_key`, `section_key`, `title`, `content`, `image`, `sort_order`)
 VALUES
     -- Trang About
-    ('about', 'hero', 'Về chúng tôi', NULL, 'uploads/about&faq/about.jpg', 0),
+    ('about', 'hero', 'Về chúng tôi', NULL, 'assets/images/about-banner.jpg', 0),
     ('about', 'intro_1', NULL,
      'DECOR là điểm đến dành cho những ai yêu thích không gian sống đẹp và thoải mái.',
      NULL, 1),
@@ -163,7 +163,7 @@ VALUES
      NULL, 99),
 
     -- Trang FAQ
-    ('faq', 'hero', 'Câu hỏi thường gặp', NULL, 'uploads/about&faq/FAQ.jpg', 0),
+    ('faq', 'hero', 'Câu hỏi thường gặp', NULL, 'assets/images/faq-banner.jpg', 0),
     ('faq', 'intro', 'Các câu hỏi thường gặp',
      'Dưới đây là những câu hỏi chúng tôi nhận được nhiều nhất. Nếu chưa tìm thấy câu trả lời, hãy liên hệ để được hỗ trợ.',
      NULL, 1),
