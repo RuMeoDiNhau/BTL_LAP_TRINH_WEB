@@ -1,4 +1,4 @@
-/* File này được nạp SAU assets/admin/style.css qua slot $pageStyles. */
+/* Stylesheet bổ sung cho các trang quản trị About/FAQ, nạp sau assets/admin/style.css. */
 
 .ta-sidebar,
 .ta-topbar {
@@ -9,15 +9,11 @@
     font-family: "Outfit", "Inter", system-ui, sans-serif;
 }
 
-/* TailAdmin để margin mặc định của heading về 0; khôi phục cho nội dung tĩnh trong view. */
 .ta-content p {
     line-height: 1.6;
 }
 
-/* ===== #2 About/FAQ =====
-   css/admin.css là CSS unlayered: *, a, html/body ở đó thắng mọi utility nằm trong
-   @layer của build TailAdmin dù nạp trước. Khai báo lại (unlayered, nạp sau) các
-   utility spacing/color mà view #2 dùng để khôi phục giao diện. */
+/* Utility spacing và màu chữ cho các view quản trị About/FAQ */
 html {
     font-size: 16px;
 }
@@ -80,51 +76,61 @@ html {
 .text-white { color: var(--color-white); }
 .text-xs { font-size: var(--text-xs); line-height: var(--tw-leading, var(--text-xs--line-height)); }
 
-/* Hai class do JS toggle, build chỉ có dạng hover:/focus: nên khai báo thêm. */
+/* Trạng thái viền input được bật/tắt bằng JavaScript */
 .border-brand-400 { border-color: var(--color-brand-400); }
 .border-red-400 { border-color: var(--color-red-400); }
 
-/* ===== #2 About/FAQ =====
-   Mobile shell theo TailAdmin app-layout (sidebar/index.html + header/index.html):
-   drawer trái, backdrop, breakpoint xl = 1280px, trạng thái sidebarToggle do Alpine giữ.
-   admin.css là unlayered nên thắng utility nằm trong @layer của build; khai báo lại
-   (unlayered, nạp sau) các giá trị Y HỆT template để drawer hoạt động thật. */
+/* Hộp thoại xác nhận xóa hiển thị chính giữa màn hình */
+dialog#questionDeleteDialog,
+dialog#faqDeleteDialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-width: min(28rem, calc(100vw - 2rem));
+}
+
+dialog#questionDeleteDialog::backdrop,
+dialog#faqDeleteDialog::backdrop {
+    background: rgba(17, 24, 39, .45);
+    backdrop-filter: blur(2px);
+}
+
+/* Sidebar dạng drawer trên màn hình nhỏ (< 1280px) */
 @media (max-width: 1279.98px) {
     .ta-shell {
         grid-template-columns: 1fr;
     }
 
     .ta-sidebar {
-        position: fixed; /* fixed */
-        top: 0; /* top-0 */
-        left: 0; /* left-0 */
-        z-index: 9999; /* z-9999 */
-        height: 100vh; /* h-screen */
-        width: 290px; /* w-72.5 */
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+        height: 100vh;
+        width: 290px;
         max-width: 86vw;
-        transform: translateX(-100%); /* -translate-x-full */
-        transition: transform 300ms; /* transition-all duration-300 */
+        transform: translateX(-100%);
+        transition: transform 300ms;
         border-right: 1px solid var(--ta-gray-200);
         border-bottom: 0;
         box-shadow: 8px 0 24px rgba(0, 0, 0, .12);
     }
 
-    /* Alpine thêm class này cùng translate-x-0 khi mở (utility bị admin.css chặn). */
     .ta-sidebar.ta-sidebar-open {
         transform: translateX(0);
     }
 
     .ta-backdrop {
-        position: fixed; /* fixed */
-        inset: 0; /* inset-0 */
-        z-index: 99; /* z-99 */
-        background: rgba(17, 24, 39, .5); /* bg-gray-900/50 */
-        backdrop-filter: blur(4px); /* backdrop-blur-xs */
+        position: fixed;
+        inset: 0;
+        z-index: 99;
+        background: rgba(17, 24, 39, .5);
+        backdrop-filter: blur(4px);
     }
 }
 
+/* Sidebar cố định trên màn hình lớn (>= 1280px) */
 @media (min-width: 1280px) {
-    /* xl:static + xl:translate-x-0: sidebar lại là cột cố định như cũ. */
     .ta-sidebar {
         width: 260px;
         transform: none;
@@ -137,7 +143,7 @@ html {
     }
 }
 
-/* Nhóm trái của topbar: toggle + breadcrumb (template gộp trong một flex row). */
+/* Cụm nút mở menu và breadcrumb bên trái topbar */
 .ta-topbar-left {
     display: flex;
     align-items: center;
@@ -145,7 +151,7 @@ html {
     min-width: 0;
 }
 
-/* Topbar gọn trên phone: vẫn sticky như admin.css, chỉ giảm padding và cắt breadcrumb. */
+/* Topbar trên màn hình điện thoại (< 640px) */
 @media (max-width: 639.98px) {
     .ta-topbar {
         padding: 0 12px;
