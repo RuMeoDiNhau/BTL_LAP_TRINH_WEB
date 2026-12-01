@@ -407,6 +407,21 @@
     font-size: clamp(1.35rem, 2.4vw, 1.75rem);
 }
 
+.dc-faq__search-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+    margin-bottom: 1rem;
+    padding: .75rem 1rem;
+    border: 1px solid var(--dc-line);
+    border-radius: .45rem;
+    background: var(--dc-surface);
+    color: var(--dc-muted);
+    font-size: .88rem;
+}
+
 .dc-accordion {
     --bs-accordion-bg: #fff;
     --bs-accordion-color: var(--dc-ink);
