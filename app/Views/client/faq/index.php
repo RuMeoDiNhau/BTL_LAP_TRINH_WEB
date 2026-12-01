@@ -13,6 +13,7 @@ $errors = $errors ?? [];
 $old = $old ?? [];
 $formError = $formError ?? '';
 $settings = $settings ?? [];
+$search = trim((string) ($search ?? ''));
 
 $text = static function (string $key) use ($sections): string {
     return trim((string) ($sections[$key]['content'] ?? ''));
@@ -73,9 +74,20 @@ $errorSpan = static function (string $key) use ($errors): string {
                     <h2 class="dc-faq__title"><?= e($introTitle) ?></h2>
                 <?php endif; ?>
 
+                <?php if ($search !== ''): ?>
+                    <div class="dc-faq__search-note">
+                        <span>Kết quả cho &ldquo;<?= e($search) ?>&rdquo; (<?= count($faqs) ?> câu)</span>
+                        <a class="dc-link" href="<?= e(url('faq')) ?>">Xem tất cả</a>
+                    </div>
+                <?php endif; ?>
+
                 <?php if ($faqs === []): ?>
                     <div class="dc-empty">
-                        <p>Các câu hỏi thường gặp đang được cập nhật.</p>
+                        <?php if ($search !== ''): ?>
+                            <p>Không tìm thấy câu hỏi phù hợp với từ khóa &ldquo;<?= e($search) ?>&rdquo;.</p>
+                        <?php else: ?>
+                            <p>Các câu hỏi thường gặp đang được cập nhật.</p>
+                        <?php endif; ?>
                     </div>
                 <?php else: ?>
                     <div class="accordion dc-accordion" id="accordion-box">
