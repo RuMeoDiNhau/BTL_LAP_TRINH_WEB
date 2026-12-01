@@ -160,16 +160,10 @@ final class AboutFaqController extends Controller
 
         $settings = $this->settings();
         $logo = $settings['logo'];
-        $search = trim((string) ($_GET['s'] ?? ''));
-        if ($search !== '') {
-            $search = function_exists('mb_substr') ? mb_substr($search, 0, 100, 'UTF-8') : substr($search, 0, 100);
-        }
-        $faqs = $search === '' ? Faq::getActive() : Faq::search($search, 1, 100, 0);
 
         $data = array_merge([
             'sections'     => $sections,
-            'faqs'         => $faqs,
-            'search'       => $search,
+            'faqs'         => Faq::getActive(),
             'settings'     => $settings,
             'brandLogo'    => $logo === '' ? null : base_url('/' . ltrim($logo, '/')),
             'errors'       => [],
