@@ -7,7 +7,6 @@ $dcHeaderNav = [
     ['FAQ', '/faq', 'faq'],
     ['Liên hệ', '/contact', 'contact'],
 ];
-$dcShopSearch = in_array($activeMenu, ['home', 'products', 'cart', 'orders', 'account'], true);
 $dcUser = current_user();
 $dcUserName = $dcUser['full_name'] ?? '';
 $dcAvatar = avatar_url($dcUser['avatar'] ?? null);
@@ -36,9 +35,9 @@ $dcAvatar = avatar_url($dcUser['avatar'] ?? null);
     <details class="dc-shell-menu">
       <summary class="dc-shell-icon" aria-label="Mở tìm kiếm"><?= $dcIcon('search', 18) ?></summary>
       <div class="dc-shell-dropdown dc-shell-search">
-        <form role="search" method="get" action="<?= e(url($dcShopSearch ? 'products' : 'faq')) ?>">
+        <form role="search" method="get" action="<?= e(url('products')) ?>">
           <label class="dc-shell-visually-hidden" for="dcShellSearch">Tìm kiếm</label>
-          <input id="dcShellSearch" type="search" name="<?= $dcShopSearch ? 'keyword' : 's' ?>" placeholder="<?= $dcShopSearch ? 'Tìm sản phẩm' : 'Nhập và nhấn Enter' ?>" autocomplete="off">
+          <input id="dcShellSearch" type="search" name="keyword" placeholder="Tìm sản phẩm" autocomplete="off">
           <button type="submit" aria-label="Gửi tìm kiếm"><?= $dcIcon('search', 16) ?></button>
         </form>
       </div>
