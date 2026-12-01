@@ -69,7 +69,8 @@ $buildPageUrl = static function (int $targetPage) use ($keyword, $status, $postI
 
 <section class="ta-card ta-moderation-bar" aria-label="Cấu hình kiểm duyệt bình luận">
   <div>
-    <div class="ta-moderation-title">Chế độ kiểm duyệt bình luận (<code>settings.comment_moderation</code>)</div>
+    <!-- CHANGED: Bỏ chuỗi kỹ thuật (settings.comment_moderation) khỏi tiêu đề giao diện -->
+    <div class="ta-moderation-title">Chế độ kiểm duyệt bình luận</div>
     <div class="ta-moderation-desc">
       <?php if ($moderationOn): ?>
         Đang BẬT (1): Bình luận mới lưu trạng thái <strong>pending</strong>, chỉ hiển thị sau khi Admin duyệt.

@@ -14,9 +14,49 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    // CHANGED: Dùng HTML5 <dialog> thay window.confirm() cho thao tác xóa bài viết
+    const deleteDialog = document.getElementById("postDeleteDialog");
+    const deleteMsgEl = document.getElementById("postDeleteDialogMsg");
+    const deleteTargetEl = document.getElementById("postDeleteDialogTarget");
+    const deleteCancelBtn = document.getElementById("postDeleteCancelBtn");
+    const deleteConfirmBtn = document.getElementById("postDeleteConfirmBtn");
+    let pendingDeleteForm = null;
+
+    if (deleteDialog && typeof deleteDialog.showModal === "function") {
+      deleteCancelBtn?.addEventListener("click", () => {
+        pendingDeleteForm = null;
+        deleteDialog.close();
+      });
+      deleteConfirmBtn?.addEventListener("click", () => {
+        const target = pendingDeleteForm;
+        pendingDeleteForm = null;
+        deleteDialog.close();
+        if (target) target.submit();
+      });
+      deleteDialog.addEventListener("click", (e) => {
+        if (e.target === deleteDialog) {
+          pendingDeleteForm = null;
+          deleteDialog.close();
+        }
+      });
+    }
+
     document.querySelectorAll(".js-confirm-delete").forEach((formEl) => {
       formEl.addEventListener("submit", function (e) {
         const msg = formEl.getAttribute("data-confirm-msg") || "Bạn có chắc muốn xóa?";
+        if (deleteDialog && typeof deleteDialog.showModal === "function") {
+          e.preventDefault();
+          pendingDeleteForm = formEl;
+          if (deleteMsgEl) deleteMsgEl.textContent = msg;
+          const title = formEl.getAttribute("data-confirm-title") || "";
+          if (deleteTargetEl) {
+            deleteTargetEl.textContent = title;
+            deleteTargetEl.hidden = title === "";
+          }
+          deleteDialog.showModal();
+          deleteCancelBtn?.focus();
+          return;
+        }
         if (!window.confirm(msg)) {
           e.preventDefault();
         }

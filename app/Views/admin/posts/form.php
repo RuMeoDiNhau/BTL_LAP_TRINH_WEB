@@ -115,6 +115,7 @@ $previewSrc = $hasExistingThumb ? base_url('/' . $thumbPath) : asset('images/pos
                 aria-multiline="true"
                 aria-labelledby="postContentLabel"
                 aria-describedby="postContentError"
+                data-placeholder="Nhập nội dung chi tiết bài viết..."
               ><?= $post['content'] ?? '' ?></div>
             </div>
             <textarea id="postContent" name="content" hidden><?= e((string) ($post['content'] ?? '')) ?></textarea>

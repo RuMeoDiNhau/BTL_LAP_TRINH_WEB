@@ -1776,3 +1776,159 @@ textarea:focus-visible,
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   ADDED: /admin/posts POLISH (KPI ACCENTS, TABLE ALIGNMENT, DELETE DIALOG)
+   ========================================================================== */
+.ta-stat-card {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ta-stat-card:hover {
+  border-color: var(--ta-gray-300);
+  box-shadow: var(--ta-shadow-sm);
+}
+
+.ta-stat-icon--success {
+  background-color: var(--ta-success-50);
+  color: var(--ta-success-600);
+}
+
+.ta-stat-icon--warning {
+  background-color: var(--ta-warning-50);
+  color: var(--ta-warning-600);
+}
+
+.ta-cell-nowrap {
+  white-space: nowrap;
+}
+
+.ta-cell-num {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ta-gray-800);
+}
+
+.ta-inline-form {
+  margin: 0;
+  display: inline-flex;
+}
+
+.ta-empty-row {
+  text-align: center;
+  padding: 32px 18px !important;
+  color: var(--ta-gray-500);
+}
+
+.ta-post-cell > div {
+  min-width: 0;
+}
+
+.ta-post-slug {
+  max-width: 340px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ta-char-counter.is-over {
+  color: var(--ta-danger-600);
+  font-weight: 700;
+}
+
+.ta-editor-surface:empty::before {
+  content: attr(data-placeholder);
+  color: var(--ta-gray-400);
+  pointer-events: none;
+}
+
+/* HTML5 <dialog> xác nhận xóa bài viết (Decor Executive) */
+.ta-confirm-dialog {
+  margin: auto;
+  width: min(calc(100% - 32px), 440px);
+  padding: 0;
+  border: 1px solid var(--ta-gray-200);
+  border-radius: var(--ta-radius-lg);
+  background-color: #ffffff;
+  color: var(--ta-gray-900);
+  box-shadow: var(--ta-shadow-md);
+  overflow: hidden;
+}
+
+.ta-confirm-dialog::backdrop {
+  background-color: rgba(12, 10, 9, 0.48);
+  backdrop-filter: blur(2px);
+}
+
+.ta-confirm-dialog__body {
+  padding: 22px 24px 18px;
+}
+
+.ta-confirm-dialog__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ta-confirm-dialog__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: var(--ta-danger-50);
+  color: var(--ta-danger-600);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ta-confirm-dialog__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ta-gray-900);
+}
+
+.ta-confirm-dialog__desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ta-gray-600);
+}
+
+.ta-confirm-dialog__target {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--ta-radius-sm);
+  border: 1px solid var(--ta-gray-200);
+  background-color: var(--ta-gray-25);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ta-gray-900);
+}
+
+.ta-confirm-dialog__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--ta-gray-200);
+  background-color: var(--ta-gray-25);
+}
+
+@media (max-width: 768px) {
+  .ta-toolbar {
+    padding: 14px 16px;
+  }
+
+  .ta-search-box {
+    max-width: none;
+    flex: 1 1 100%;
+  }
+
+  .ta-toolbar .ta-select {
+    flex: 1 1 180px;
+    max-width: none;
+  }
+}

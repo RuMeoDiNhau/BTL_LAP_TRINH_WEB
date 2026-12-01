@@ -56,7 +56,7 @@ $buildPageUrl = static function (int $targetPage) use ($keyword, $status): strin
       <div class="ta-stat-value"><?= str_pad((string) $totalPublished, 2, '0', STR_PAD_LEFT) ?></div>
       <div class="ta-stat-caption">Hiển thị công khai</div>
     </div>
-    <span class="ta-stat-icon" aria-hidden="true">
+    <span class="ta-stat-icon ta-stat-icon--success" aria-hidden="true">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
         <polyline points="22 4 12 14.01 9 11.01"/>
@@ -70,7 +70,7 @@ $buildPageUrl = static function (int $targetPage) use ($keyword, $status): strin
       <div class="ta-stat-value"><?= str_pad((string) $totalDraft, 2, '0', STR_PAD_LEFT) ?></div>
       <div class="ta-stat-caption">Đang chờ biên tập</div>
     </div>
-    <span class="ta-stat-icon" aria-hidden="true">
+    <span class="ta-stat-icon ta-stat-icon--warning" aria-hidden="true">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
         <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
@@ -113,13 +113,13 @@ $buildPageUrl = static function (int $targetPage) use ($keyword, $status): strin
           <th>Trạng thái</th>
           <th>Lượt xem</th>
           <th>Ngày tạo</th>
-          <th style="text-align:right;">Thao tác</th>
+          <th class="ta-cell-right">Thao tác</th>
         </tr>
       </thead>
       <tbody>
         <?php if (empty($posts)): ?>
           <tr>
-            <td colspan="6" style="text-align:center;padding:28px;color:#667085;">Chưa có bài viết nào phù hợp.</td>
+            <td colspan="6" class="ta-empty-row">Chưa có bài viết nào phù hợp.</td>
           </tr>
         <?php else: ?>
           <?php foreach ($posts as $p): ?>
@@ -133,7 +133,7 @@ $buildPageUrl = static function (int $targetPage) use ($keyword, $status): strin
                   </div>
                 </div>
               </td>
-              <td><?= e((string) ($p['author_name'] ?? 'Admin')) ?></td>
+              <td class="ta-cell-nowrap"><?= e((string) ($p['author_name'] ?? 'Admin')) ?></td>
               <td>
                 <?php if (($p['status'] ?? '') === 'published'): ?>
                   <span class="ta-badge ta-badge--published">Đã xuất bản</span>
@@ -141,15 +141,15 @@ $buildPageUrl = static function (int $targetPage) use ($keyword, $status): strin
                   <span class="ta-badge ta-badge--draft">Bản nháp</span>
                 <?php endif; ?>
               </td>
-              <td><?= (int) $p['views'] ?></td>
-              <td><?= e(date('d/m/Y', strtotime((string) $p['created_at']))) ?></td>
-              <td style="text-align:right;">
+              <td class="ta-cell-num"><?= number_format((int) $p['views'], 0, ',', '.') ?></td>
+              <td class="ta-cell-nowrap"><?= e(date('d/m/Y', strtotime((string) $p['created_at']))) ?></td>
+              <td class="ta-cell-right">
                 <div class="ta-row-actions">
                   <?php if (($p['status'] ?? '') === 'published'): ?>
                     <a href="<?= e(base_url('/posts/' . rawurlencode((string) $p['slug']))) ?>" class="ta-btn ta-btn--outline ta-btn--sm" target="_blank">Xem</a>
                   <?php endif; ?>
                   <a href="<?= e(base_url('/admin/posts/' . (int) $p['id'] . '/edit')) ?>" class="ta-btn ta-btn--outline ta-btn--sm">Sửa</a>
-                  <form action="<?= e(base_url('/admin/posts/' . (int) $p['id'] . '/delete')) ?>" method="post" class="js-confirm-delete" data-confirm-msg="Bạn có chắc muốn xóa bài viết này?" style="margin:0;">
+                  <form action="<?= e(base_url('/admin/posts/' . (int) $p['id'] . '/delete')) ?>" method="post" class="js-confirm-delete ta-inline-form" data-confirm-msg="Bạn có chắc muốn xóa vĩnh viễn bài viết này? Hành động không thể hoàn tác." data-confirm-title="<?= e((string) $p['title']) ?>">
                     <?= csrf_field() ?>
                     <button type="submit" class="ta-btn ta-btn--danger ta-btn--sm">Xóa</button>
                   </form>
@@ -173,3 +173,27 @@ $buildPageUrl = static function (int $targetPage) use ($keyword, $status): strin
     </div>
   <?php endif; ?>
 </section>
+
+<!-- ADDED: Hộp thoại xác nhận xóa bài viết bằng HTML5 <dialog> -->
+<dialog id="postDeleteDialog" class="ta-confirm-dialog" aria-labelledby="postDeleteDialogTitle">
+  <div class="ta-confirm-dialog__body">
+    <div class="ta-confirm-dialog__head">
+      <span class="ta-confirm-dialog__icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          <path d="M10 11v6"/>
+          <path d="M14 11v6"/>
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+        </svg>
+      </span>
+      <h2 id="postDeleteDialogTitle" class="ta-confirm-dialog__title">Xác nhận xóa bài viết</h2>
+    </div>
+    <p id="postDeleteDialogMsg" class="ta-confirm-dialog__desc">Bạn có chắc muốn xóa vĩnh viễn bài viết này?</p>
+    <div id="postDeleteDialogTarget" class="ta-confirm-dialog__target" hidden></div>
+  </div>
+  <div class="ta-confirm-dialog__actions">
+    <button type="button" id="postDeleteCancelBtn" class="ta-btn ta-btn--outline ta-btn--sm">Hủy bỏ</button>
+    <button type="button" id="postDeleteConfirmBtn" class="ta-btn ta-btn--danger ta-btn--sm">Xóa bài viết</button>
+  </div>
+</dialog>
