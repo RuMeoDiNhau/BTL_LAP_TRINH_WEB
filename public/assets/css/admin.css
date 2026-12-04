@@ -1932,3 +1932,29 @@ textarea:focus-visible,
     max-width: none;
   }
 }
+
+/* ADDED: Giữ nút "Xem trang khách" trên topbar Admin gọn 1 dòng và thu gọn dạng icon trên mobile nhỏ */
+.ta-topbar-actions .ta-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .ta-topbar-actions .ta-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+  }
+
+  .ta-topbar-actions .ta-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
